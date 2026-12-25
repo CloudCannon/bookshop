@@ -9,6 +9,8 @@
 
 ## Unreleased
 
+* Fixed Astro components crashing with "Cannot read properties of undefined" when a component inside nested `.map()` calls received a prop from the inner item.
+
 ## v3.20.0 (August 24, 2026)
 
 * Fixed Hugo live editing breaking when a component referenced a prop that wasn't in scope. The expression was passed to Hugo as a bare word, which Hugo read as a function call, and the resulting template left Hugo unable to render anything else on the page.
