@@ -57,13 +57,15 @@ const findDefinitionInner = (node) => {
       curr.type === "ArrowFunctionExpression"
     ) {
       let func = curr.parent;
-      let index = func.arguments[0]?.params[1]?.name ?? "__arg1";
-      while (func.arguments[0].params.length < 2) {
-        func.arguments[0].params.push({
+      const params = func.arguments[0].params;
+      while (params.length < 2) {
+        // The name has to be unique per map, or a nested map shadows the outer index
+        params.push({
           type: "Identifier",
-          name: `__arg${func.arguments[0].params.length}`,
+          name: `__arg${params.length}_${func.start}`,
         });
       }
+      const index = params[1].name;
 
       return {
         type: "MemberExpression",
